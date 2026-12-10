@@ -11,7 +11,7 @@ Cada caso está completo: el problema, el método, los números, los entregables
 | Caso | Qué resuelve | Entregables | Ver |
 |---|---|---|---|
 | [Dotación de tienda según la demanda](casos/dotacion-tienda/) | Cuántas personas necesita cada tienda por día y hora, y qué personal pedir | Pronóstico por hora, Excel con macro, tablero en Looker Studio, prompt de IA | [Web](https://walterbecerra.netlify.app/caso-dotacion.html) |
-| [Cajas en hora punta](casos/cajas-hora-punta/) | Cuántas cajas abrir cuando la demanda casi se duplica en el fin de semana | Diagnóstico, regla de dotación, simulador, tablero con alertas y piloto de 4 semanas | [Web](https://walterbecerra.netlify.app/caso-cajas.html) |
+| [Cajas en hora punta](casos/cajas-hora-punta/) | Cuántas cajas abrir cuando la demanda casi se duplica en el fin de semana, y cómo probarlo en una cadena | Diagnóstico, regla de dotación, simulador, segmentación de 36 tiendas (K-means y árbol), piloto con tiendas espejo, diferencias en diferencias y dashboard en Looker Studio | [Web](https://walterbecerra.netlify.app/caso-cajas.html) |
 
 ## Herramientas gratuitas
 

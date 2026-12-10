@@ -1,0 +1,9 @@
+par_id,segmento,tienda_piloto_id,tienda_espejo_id,distancia_emparejamiento,tienda_piloto,tienda_espejo,espera_min_piloto_antes,espera_min_piloto_despues,espera_min_espejo_antes,espera_min_espejo_despues,did_espera_min,reclamos_franja_piloto_antes,reclamos_franja_piloto_despues,reclamos_franja_espejo_antes,reclamos_franja_espejo_despues,did_reclamos_franja,clientes_por_caja_piloto_antes,clientes_por_caja_piloto_despues,clientes_por_caja_espejo_antes,clientes_por_caja_espejo_despues,did_clientes_por_caja,cumple_meta_espera
+P1,Demanda estable,T09,T21,0.68,Andina Breña,Andina Lince,5.83,3.79,4.49,5.68,-3.23,2.75,2.0,2.5,1.75,0.0,21.8,17.7,18.3,19.8,-5.5,True
+P2,Demanda estable,T20,T12,0.18,Andina Chiclayo Centro,Andina La Molina,5.23,4.24,5.22,6.05,-1.83,5.75,3.0,4.25,5.75,-4.25,21.2,17.6,20.3,21.7,-5.0,True
+P3,Fin de semana intenso,T07,T14,0.18,Andina Los Olivos,Andina Jesús María,11.38,5.78,10.32,12.53,-7.81,19.0,7.0,9.75,21.5,-23.75,32.7,21.0,31.6,32.6,-12.7,False
+P4,Fin de semana intenso,T33,T13,0.3,Andina Cercado,Andina Magdalena,12.73,5.01,12.3,15.18,-10.6,14.75,5.0,13.25,15.25,-11.75,34.2,19.4,32.5,35.1,-17.5,False
+P5,Gran canasta,T01,T02,2.87,Andina San Isidro,Andina San Luis,11.72,5.03,7.04,9.17,-8.82,31.75,12.5,13.0,19.25,-25.5,32.6,20.7,23.8,26.1,-14.2,False
+P6,Gran canasta,T06,T04,0.47,Andina Puente Piedra,Andina Trujillo Centro,7.55,4.87,7.08,9.06,-4.67,13.5,10.75,12.5,20.5,-10.75,24.9,19.5,24.5,27.1,-8.1,True
+P7,Salida del trabajo,T18,T19,0.22,Andina Callao,Andina Piura Centro,3.83,4.22,3.49,4.65,-0.77,2.75,3.25,2.0,4.25,-1.75,15.6,18.7,15.7,17.8,0.9,True
+P8,Salida del trabajo,T25,T29,0.5,Andina Rímac,Andina Chorrillos,2.91,2.98,2.24,4.7,-2.39,0.5,1.0,0.25,0.5,0.25,14.3,14.2,12.8,17.0,-4.3,True

@@ -37,6 +37,26 @@ La demanda sube 78 % y 111 %; las cajas, 0 % y 20 %. La dotación es fija y la t
 
 **Metas:** espera ≤ 5 min en hora punta · 3 a 5 reclamos por franja · 18 a 20 clientes por caja por hora.
 
+## Piloto a escala de cadena: segmentación, tiendas espejo y dashboard
+
+Para llevar la propuesta a toda la cadena, el caso se amplía a una cadena ficticia de **36 tiendas** con 12 semanas de operación por hora:
+
+1. **Segmentación de tiendas** con K-means sobre el comportamiento de la demanda (índice de fin de semana, pico laborable, presión sobre la capacidad, canasta y tamaño). Sale k = 4 por silueta, confirmado con el jerárquico de Ward. Los segmentos son: *Fin de semana intenso*, *Gran canasta*, *Salida del trabajo* y *Demanda estable*.
+2. **Reglas legibles** con un árbol de decisión de profundidad 3, que reproduce el 97 % de los segmentos.
+3. **Piloto con tiendas espejo:** 2 tiendas piloto por segmento, cada una con su tienda más parecida como control (vecino más cercano). La tienda del caso, Andina Los Olivos, es la primera piloto.
+4. **Impacto con diferencias en diferencias** en la hora punta. La espera de las tiendas piloto baja de 9.2 a 4.9 min mientras las espejo suben de 7.5 a 9.4 por la campaña navideña: **impacto neto de −6.2 min**. El impacto es mayor en *Fin de semana intenso* y *Gran canasta*, que es por donde conviene escalar.
+
+| Archivo | Contenido |
+|---|---|
+| [`modelo/piloto_cajas.py`](modelo/piloto_cajas.py) | Simulación, segmentación, árbol, emparejamiento y diferencias en diferencias (semilla fija y reproducible) |
+| [`resultados_modelo.md`](resultados_modelo.md) | Resultados: silueta, perfiles, reglas, pares e impacto |
+| [`datos/`](datos) | `operacion_hora.csv` (36,288 filas), `tiendas.csv`, `pares_piloto.csv`, `segmentos.csv` |
+| [`Guia_Looker_Studio.md`](Guia_Looker_Studio.md) | Paso a paso del dashboard de 6 páginas, con parámetro editable de clientes por caja |
+
+Para regenerar los datos: `pip install -r modelo/requirements.txt` y `python modelo/piloto_cajas.py`.
+
+> El efecto del piloto **no se inyecta**: sale de abrir cajas con la regla ÷ 20 dentro de la simulación de colas, que está calibrada con los números del caso (18 clientes por caja → unos 4 min de espera; 32 → unos 11 min).
+
 ## Sobre los números de la web
 
 - Los datos de 6 a 8 p. m. son los del enunciado del caso.
