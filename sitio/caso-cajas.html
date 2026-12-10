@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caso: cajas en hora punta · ProyectIA Studio</title>
 <meta name="description" content="Caso demo: la demanda de la hora punta sube hasta 111 % y las cajas solo 20 %. Diagnóstico, simulador de cajas, tablero con alertas y plan piloto de 4 semanas.">
-<link rel="canonical" href="https://proyectiastudio.com/caso-cajas.html">
+<link rel="canonical" href="https://walterbecerra.netlify.app/caso-cajas.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Caso: cajas en hora punta · ProyectIA Studio">
 <meta property="og:description" content="Que la dotación de cajas siga a la demanda: espera de 13 a menos de 5 minutos en hora punta. Caso demo.">
-<meta property="og:url" content="https://proyectiastudio.com/caso-cajas.html">
-<meta property="og:image" content="https://proyectiastudio.com/og-image.png">
+<meta property="og:url" content="https://walterbecerra.netlify.app/caso-cajas.html">
+<meta property="og:image" content="https://walterbecerra.netlify.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -81,12 +81,18 @@ th{font-size:12px;color:var(--mute);font-weight:700}
 .steps p{margin:0;color:var(--mute);font-size:15px}
 .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 ul.clean{margin:0;padding-left:18px;color:var(--mute)}ul.clean li{margin:4px 0}
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .k{font-size:13px;color:var(--brick);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:6px;font:700 15px/1.2 "Manrope",system-ui;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);margin-top:auto;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--ink)}
 .dark{background:var(--ink);color:var(--bg)}
 .dark .intro{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:6px;font:700 15px/1.2 "Manrope",system-ui;text-decoration:none;border:1.5px solid var(--bg);background:var(--bg);color:var(--ink)}
+.dark .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps>div,.steps>div+div{padding:16px 12px 8px 0;border-right:0}.goals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps>div,.steps>div+div{padding:16px 12px 8px 0;border-right:0}.goals,.deliv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.tiles,.steps,.kpis{grid-template-columns:minmax(0,1fr)}.tile .v{font-size:26px}.chart{height:260px}}
 </style>
 </head>
@@ -100,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <header class="band" style="padding-bottom:0">
   <div class="wrap">
-    <span class="tag">Caso demo · retail · cajas en hora punta</span>
+    <span class="tag">Caso demo · operaciones retail · datos ilustrativos</span>
     <h1>Que la dotación de cajas siga a la demanda</h1>
     <p class="lede">Una tienda de 6 a 8 p. m. El viernes y el sábado llegan casi el doble de clientes que de lunes a jueves, pero se abren casi las mismas cajas. Diagnóstico, simulador, tablero con alertas y plan piloto.</p>
     <div class="tiles" id="tiles"></div>
@@ -219,11 +225,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   </div>
 </section>
 
-<section class="band dark">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2>Abrir cajas según la demanda hoy, y anticiparse siempre</h2>
-    <p class="intro">Pronóstico de clientes por hora, una regla simple y un tablero con alertas. El mismo método, aplicado a toda la tienda, está en el caso de dotación.</p>
-    <a class="btn" href="caso-dotacion.html">Ver el caso de dotación de tienda</a>
+    <h2>Entregables del caso</h2>
+    <p class="intro">Todo funciona con datos ilustrativos y se puede adaptar a una operación real.</p>
+    <div class="deliv">
+      <div class="card"><h3>Regla de dotación de cajas</h3><p>Cajas necesarias = clientes por hora ÷ 20. Sirve para programar la semana y para decidir en el momento cuántas cajas abrir.</p><a class="btn ghost" href="#simulador">Probar el simulador</a></div>
+      <div class="card"><h3>Tablero con alertas</h3><p>Cajas requeridas contra programadas por hora, con alerta cuando faltan o sobran cajas. Pensado para el jefe de tienda.</p><a class="btn ghost" href="#tablero">Ver el tablero</a></div>
+      <div class="card"><h3>Plan piloto con metas</h3><p>Cuatro semanas en una tienda: línea base, aplicación, comparación y escalamiento, con metas de espera, reclamos y clientes por caja.</p><a class="btn ghost" href="#piloto">Ver el plan</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="mas-casos">
+  <div class="wrap">
+    <h2>Más casos del portafolio</h2>
+    <p class="intro">Cada caso sigue el mismo método: el problema, los datos, la propuesta y cómo medir si funcionó.</p>
+    <div class="deliv"><div class="card"><span class="k">Caso demo</span><h3>Dotación de tienda según la demanda</h3><p>Pronóstico por hora, personal requerido contra programado y part-time solo donde el pico lo justifica. Cobertura de 88.9 % a 95.5 % con las mismas horas.</p><a class="btn" href="caso-dotacion.html">Ver el caso</a></div><div class="card"><span class="k">Portafolio</span><h3>Todos los casos y herramientas</h3><p>Checklist de go-live de ERP, calculadora de ROI de promociones y los demás casos.</p><a class="btn ghost" href="index.html#casos">Ir al portafolio</a></div></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center">
+    <div>
+      <h2>¿Tus clientes hacen cola en la hora punta?</h2>
+      <p class="intro" style="margin:0">Con tus datos de clientes por hora medimos la línea base y armamos la regla, el tablero y el piloto en cuatro semanas.</p>
+    </div>
+    <div><a class="btn" href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">Conversemos por LinkedIn</a></div>
   </div>
 </section>
 
