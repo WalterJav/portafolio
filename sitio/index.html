@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ProyectIA Studio · Proyectos, procesos y datos con IA · por Walter Becerra</title>
+<meta name="description" content="PM certificado PMP. Herramientas gratis para go-live de ERP y ROI de promociones, prompts de IA para PMO y acompañamiento en implementaciones.">
+<link rel="canonical" href="https://proyectiastudio.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="ProyectIA Studio · Proyectos, procesos y datos con IA · por Walter Becerra">
+<meta property="og:description" content="PM certificado PMP. Herramientas gratis para go-live de ERP y ROI de promociones, prompts de IA para PMO y acompañamiento en implementaciones.">
+<meta property="og:url" content="https://proyectiastudio.com/">
+<meta property="og:image" content="https://proyectiastudio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{scroll-behavior:smooth}body{margin:0}[id]{scroll-margin-top:72px}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a consultant's office, calm and exact
+   IDEA a project control board: the plan, the gates and the "hoy" line
+   PICTURE a large roadmap of three workstreams moving toward go-live, and a live promo calculator
+   COLOUR cool white ground, petrol ink and actions, amber for IA, today and go-live
+   TYPE Manrope display + text
+   LAYOUT laptop: title band then full-width roadmap; tools as a ruled table of cards; phone: stacked, roadmap shortened */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f8,#0c1a1f);--panel:light-dark(#ffffff,#132830);--ink:light-dark(#0f2a33,#e8f0f2);--mute:light-dark(#4c6670,#9db3ba);--line:light-dark(#d5e0e3,#24414a);--brick:light-dark(#12505f,#2a8c9f);--brickbg:light-dark(#dcebee,#16343c);--ok:light-dark(#1e7a46,#5fd08f);--sky:light-dark(#e1eaec,#1a323a);--bar1:light-dark(#12505f,#5fb3c4);--bar2:light-dark(#8fa9b0,#5d7880);--amber:light-dark(#e09a1f,#f2a93b);--amber-ink:light-dark(#a86600,#f2b552);--bad:light-dark(#b42318,#f97066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand span{font-weight:500;color:var(--mute)}
+.brand em{font-style:normal;color:var(--amber-ink)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.hero{padding-bottom:0}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:17ch;font-weight:800}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:18px;color:var(--mute);margin:0 0 18px;max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;font:600 15px/1.2 inherit;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.brick{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.fig{position:relative;height:clamp(260px,30vw,340px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Manrope",system-ui,sans-serif}
+.sec h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;max-width:24ch}
+.sec .intro{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.line{padding:22px 24px 26px 0;border-right:1px solid var(--line)}
+.line+.line{padding-left:24px}
+.line:last-child{border-right:0}
+.line h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.line .tag{font-size:14px;color:var(--brick);font-weight:600;margin-bottom:8px}
+.line p{margin:0;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.pill{border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px;background:var(--sky)}
+.pill.free{background:var(--brickbg);color:var(--brick)}
+.card ul{margin:0;padding-left:18px;color:var(--ink)}
+.card li{margin:2px 0}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.calc input{font:16px "Manrope",system-ui;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.res b{display:block;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
+.res span{font-size:13px;color:var(--mute)}
+.meter{position:relative;height:30px;background:var(--sky);border-radius:4px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--bar1)}
+.meter em{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--amber)}
+.verdict{font-weight:600}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.svc>div{padding:22px 24px 8px 0;border-right:1px solid var(--line)}
+.svc>div+div{padding-left:24px}
+.svc>div:last-child{border-right:0}
+.svc h3{margin:0 0 4px;font-size:21px}
+.svc .when{color:var(--brick);font-weight:600;font-size:14px;margin-bottom:10px}
+.svc ul{margin:10px 0 0;padding-left:18px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .intro,.dark .note{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 56px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid color-mix(in srgb,var(--bg) 40%,var(--ink))}
+.tl li{position:relative;padding:0 0 16px 20px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;background:var(--amber);transform:rotate(45deg)}
+.tl b{display:block}
+.tl small{font-size:14px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.creds span{border:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink));border-radius:99px;padding:4px 12px;font-size:14px}
+.cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.toast{min-height:1.4em;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.herogrid,.about,.cta{grid-template-columns:minmax(0,1fr)}.lines,.svc{grid-template-columns:minmax(0,1fr)}.line,.line+.line,.svc>div,.svc>div+div{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}.tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}.res b{font-size:20px}.links{font-size:14px;gap:4px 14px}}
+</style>
+</head>
+<body>
+<nav class="nav band" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Proyect<em>IA</em> Studio <span>· por Walter Becerra</span></a>
+    <div class="links"><a href="#herramientas">Herramientas</a><a href="#casos">Casos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
+  </div>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="herogrid">
+      <h1>Proyectos y equipos comerciales que deciden con datos</h1>
+      <div>
+        <p class="lede">Soy PM certificado PMP. Dirijo implementaciones de ERP, construyo tableros de BI y aplico IA a la gestión. Antes dirigí la ejecución de trade marketing para marcas de consumo masivo. Aquí comparto las herramientas que uso.</p>
+        <div class="ctas"><a class="btn brick" href="#herramientas">Ver herramientas gratis</a><a class="btn ghost" href="#servicios">Trabajemos juntos</a></div>
+      </div>
+    </div>
+    <div class="fig" id="roadmap" role="img" aria-label="Plan de tres frentes de trabajo, implementación ERP, tablero de datos y plan comercial, con sus hitos, la línea de hoy y el go-live"></div>
+  </div>
+</header>
+
+<section class="band sec" id="lineas">
+  <div class="wrap">
+    <h2>Tres frentes, un mismo método</h2>
+    <p class="intro">Alcance claro, decisiones con dueño y fecha, y números que se pueden revisar. Lo aplico donde más se pierde dinero cuando falta claridad.</p>
+    <div class="lines">
+      <div class="line"><div class="tag">PMO de implementaciones</div><h3>Que el go-live no sea una apuesta</h3><p>UAT, migración de datos, cutover y comités. Gates con criterios y riesgos que se miran antes de que exploten.</p></div>
+      <div class="line"><div class="tag">Datos e IA para gestión</div><h3>El estado real del portafolio, sin armarlo a mano</h3><p>Valor ganado, curva S y tableros multiproyecto. Prompts y asistentes que redactan actas, status y riesgos con evidencia.</p></div>
+      <div class="line"><div class="tag">Trade e inteligencia comercial</div><h3>Saber si la promoción ganó plata</h3><p>ROI de actividades, control de la inversión en el canal y tableros de ejecución en el punto de venta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="herramientas" style="padding-top:0">
+  <div class="wrap">
+    <h2>Herramientas para usar hoy</h2>
+    <p class="intro">Plantillas de Excel y prompts que salen de proyectos reales, limpias de datos de clientes. Las gratuitas se descargan aquí mismo.</p>
+    <div class="tools">
+      <article class="card" id="checklist">
+        <div class="meta"><span class="pill free">Gratis</span><span class="note">Excel · 40 criterios</span></div>
+        <h3>Checklist Go/No-Go para el go-live de un ERP</h3>
+        <p>Ocho áreas, de la UAT al hypercare. Marca cada criterio con su evidencia y la hoja de resultados te da la recomendación: GO, GO con condiciones o NO-GO.</p>
+        <ul><li>Criterios críticos que bloquean la salida</li><li>Cumplimiento por área y críticos pendientes</li><li>Umbrales editables para tu comité</li></ul>
+        <div class="foot"><a class="btn" href="descargas/Checklist_GoNoGo_GoLive_ERP.xlsx" download>Descargar .xlsx</a></div>
+      </article>
+
+      <article class="card" id="calculadora">
+        <div class="meta"><span class="pill free">Gratis</span><span class="note">Excel · pruébala aquí</span></div>
+        <h3>¿Tu promoción gana plata o solo mueve volumen?</h3>
+        <div class="calc">
+          <label for="c-p">Precio al canal (S/)<input id="c-p" type="number" inputmode="decimal" min="0" step="0.1" value="14"></label>
+          <label for="c-c">Costo unitario (S/)<input id="c-c" type="number" inputmode="decimal" min="0" step="0.1" value="7.7"></label>
+          <label for="c-b">Ventas base (u/semana)<input id="c-b" type="number" inputmode="numeric" min="0" step="10" value="1200"></label>
+          <label for="c-w">Semanas<input id="c-w" type="number" inputmode="numeric" min="1" step="1" value="4"></label>
+          <label for="c-d">Descuento (%)<input id="c-d" type="number" inputmode="decimal" min="0" max="90" step="1" value="20"></label>
+          <label for="c-u">Aumento esperado (%)<input id="c-u" type="number" inputmode="decimal" min="0" step="5" value="60"></label>
+          <label for="c-f" style="grid-column:1/-1">Costos fijos de la actividad: exhibición, POP, impulsadoras (S/)<input id="c-f" type="number" inputmode="decimal" min="0" step="100" value="8000"></label>
+        </div>
+        <div class="res" aria-live="polite">
+          <div><b id="r-net">—</b><span>Resultado neto</span></div>
+          <div><b id="r-roi">—</b><span>ROI</span></div>
+          <div><b id="r-eq">—</b><span>Aumento para no perder</span></div>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="m-bar"></i><em id="m-eq"></em></div>
+        <p class="verdict" id="r-txt">—</p>
+        <div class="foot"><a class="btn" href="descargas/Calculadora_ROI_Promocion.xlsx" download>Descargar versión completa .xlsx</a></div>
+        <p class="note">La versión de Excel suma canibalización, compra adelantada y tablas de escenarios. Datos de ejemplo ficticios.</p>
+      </article>
+
+      <article class="card" id="pack">
+        <div class="meta"><span class="pill">USD 19</span><span class="note">5 prompts · Claude, ChatGPT, Gemini o Copilot</span></div>
+        <h3>Pack PMO con IA</h3>
+        <p>Los prompts que uso cada semana para que la IA haga el trabajo pesado sin inventar: si falta un responsable o una fecha, lo dice.</p>
+        <ul><li>Acta de reunión con acciones, responsables y fechas</li><li>Reporte de estado con semáforo calculado por reglas</li><li>Registro RAID y pre-mortem antes de un gate</li><li>Refinamiento de backlog con INVEST</li><li>Arranque de proyecto: enfoque y acta de constitución</li></ul>
+        <div class="foot"><a class="btn" href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">Pedirlo por LinkedIn</a><span class="note">Pago y entrega por mensaje directo</span></div>
+      </article>
+
+      <article class="card" id="demo">
+        <div class="meta"><span class="pill">Demo</span><span class="note">Datos ficticios · 4 proyectos · 3 cortes</span></div>
+        <h3>Tablero multiproyecto con valor ganado</h3>
+        <p>Cronograma de línea base contra forecast, SPI contra CPI, curvas S y carga de recursos de un portafolio de implementaciones. Funciona con exportaciones de Primavera P6, MS Project o Excel.</p>
+        <svg viewBox="0 0 320 110" role="img" aria-label="Ejemplo de curva S: valor planificado, ganado y costo real" style="width:100%;height:auto">
+          <line x1="10" y1="100" x2="310" y2="100" stroke="var(--line)"/>
+          <path d="M10 98 C70 95 100 70 150 52 S240 14 310 10" fill="none" stroke="var(--bar2)" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M10 98 C70 96 105 76 150 60 S205 40 220 37" fill="none" stroke="var(--bar1)" stroke-width="2.5"/>
+          <path d="M10 98 C70 95 105 72 150 55 S205 33 220 30" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+          <line x1="220" y1="6" x2="220" y2="100" stroke="var(--mute)" stroke-dasharray="3 3"/>
+          <text x="226" y="20" fill="var(--mute)">hoy</text>
+        </svg>
+        <div class="foot"><a class="btn ghost" href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">Pedir una demo en vivo</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="casos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Casos</h2>
+    <p class="intro">Ejercicios completos con datos ficticios: el problema, el método, los números y los entregables.</p>
+    <div class="tools">
+      <article class="card" style="grid-column:1/-1">
+        <div class="meta"><span class="pill">Caso demo</span><span class="note">Retail · 6 tiendas · Excel, macro, Looker Studio e IA</span></div>
+        <h3>Dotación de tienda según la demanda</h3>
+        <p>Pronóstico de tickets por hora, personal requerido contra programado y solicitud de part-time solo donde el pico lo justifica. Con las mismas horas de personal, la cobertura de las horas requeridas pasa de 88.9 % a 95.5 %.</p>
+        <svg viewBox="0 0 320 90" role="img" aria-label="Ejemplo: personal requerido por hora en barras, plantilla actual plana y propuesta que sigue la demanda" style="width:100%;max-width:520px;height:auto">
+          <g fill="var(--line)"><rect x="10" y="62" width="22" height="26" rx="3"/><rect x="36" y="52" width="22" height="36" rx="3"/><rect x="62" y="30" width="22" height="58" rx="3"/><rect x="88" y="26" width="22" height="62" rx="3"/><rect x="114" y="44" width="22" height="44" rx="3"/><rect x="140" y="56" width="22" height="32" rx="3"/><rect x="166" y="48" width="22" height="40" rx="3"/><rect x="192" y="34" width="22" height="54" rx="3"/><rect x="218" y="20" width="22" height="68" rx="3"/><rect x="244" y="24" width="22" height="64" rx="3"/><rect x="270" y="46" width="22" height="42" rx="3"/><rect x="296" y="60" width="22" height="28" rx="3"/></g>
+          <path d="M10 46H166V40H318" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M10 60H62V30H114V56H192V22H270V58H318" fill="none" stroke="var(--bar1)" stroke-width="2.5"/>
+        </svg>
+        <div class="foot"><a class="btn" href="caso-dotacion.html">Ver el caso</a><span class="note">Incluye Excel con macro y prompt de IA descargables</span></div>
+      </article>
+      <article class="card" style="grid-column:1/-1">
+        <div class="meta"><span class="pill">Caso demo</span><span class="note">Retail · hora punta · simulador y tablero con alertas</span></div>
+        <h3>Cajas en hora punta</h3>
+        <p>El viernes y el sábado la demanda sube hasta 111 % y las cajas solo 20 %: la espera llega a 13 minutos. Una regla simple (clientes por hora ÷ 20), un tablero con alertas para el jefe de tienda y un piloto de 4 semanas con metas claras.</p>
+        <svg viewBox="0 0 320 90" role="img" aria-label="Ejemplo: cajas requeridas por hora en barras, con alerta en la hora punta, y cajas programadas en una línea plana" style="width:100%;max-width:520px;height:auto">
+          <g fill="var(--line)"><rect x="10" y="58" width="44" height="30" rx="3"/><rect x="62" y="44" width="44" height="44" rx="3"/><rect x="218" y="48" width="44" height="40" rx="3"/><rect x="270" y="62" width="44" height="26" rx="3"/></g>
+          <g fill="#b42318"><rect x="114" y="22" width="44" height="66" rx="3"/><rect x="166" y="22" width="44" height="66" rx="3"/></g>
+          <path d="M10 50H318" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="6 4"/>
+        </svg>
+        <div class="foot"><a class="btn" href="caso-cajas.html">Ver el caso</a><span class="note">Simulador interactivo de cajas y espera</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="servicios" style="padding-top:0">
+  <div class="wrap">
+    <h2>Cuando necesitas a alguien adentro</h2>
+    <p class="intro">Acompañamiento de dirección, no configuración ni desarrollo: trabajo con tu equipo y con tu integrador para que las decisiones se tomen a tiempo.</p>
+    <div class="svc">
+      <div><h3>Diagnóstico de salud del proyecto</h3><div class="when">10 días hábiles · alcance fijo</div><p>Para proyectos ERP o de datos que perdieron claridad de alcance, decisiones o avance.</p><ul><li>Resumen ejecutivo de dos páginas</li><li>Mapa de decisiones y riesgos</li><li>Plan de 30 días priorizado</li><li>Devolución de 90 minutos</li></ul></div>
+      <div><h3>PMO fraccional</h3><div class="when">4 a 8 semanas · horas acotadas</div><p>Comité semanal, registro de riesgos y decisiones, seguimiento de hitos y reporte ejecutivo hasta el go-live.</p><ul><li>Status con semáforo por reglas</li><li>Checklist Go/No-Go conducido</li><li>Tablero de acciones con evidencia</li></ul></div>
+      <div><h3>Sprint de visibilidad comercial</h3><div class="when">3 a 4 semanas</div><p>Para equipos de ventas y trade que ven los resultados tarde o no saben qué actividad funcionó.</p><ul><li>Indicadores y preguntas de negocio</li><li>Prototipo de tablero</li><li>ROI de las actividades principales</li><li>Plan de adopción</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec dark" id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <h2>Negocio, procesos y tecnología en la misma conversación</h2>
+      <p class="intro">Empecé midiendo productividad en planta, pasé a dirigir marcas y la ejecución comercial en campo, y hoy dirijo implementaciones de ERP en varios países. Por eso traduzco objetivos comerciales en alcance, datos y entregables que se pueden verificar.</p>
+      <div class="creds"><span>Ingeniero Industrial</span><span>PMP</span><span>Maestría en Ciencia de Datos (estudios)</span><span>Scrum Master</span><span>Power BI · SQL · Python</span></div>
+    </div>
+    <ol class="tl">
+      <li><b>Gerente de proyectos ERP Oracle NetSuite</b><small>2025 – hoy · migraciones e implementaciones en Perú, Colombia y otros países</small></li>
+      <li><b>BI Project Manager</b><small>2024 – 2025 · centro de excelencia de BI e IA, México</small></li>
+      <li><b>Gerente de proyectos e información</b><small>2019 – 2024 · BI, CRM y trade marketing para marcas globales de consumo masivo; equipo de 25 personas</small></li>
+      <li><b>Jefe de marcas y ventas</b><small>2017 – 2019 · distribución de consumo masivo</small></li>
+      <li><b>Coordinador comercial y de trade</b><small>2016 – 2017</small></li>
+      <li><b>Analista de productividad</b><small>2012 – 2013 · sector automotriz</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sec" id="contacto">
+  <div class="wrap cta">
+    <div>
+      <h2>¿Tu proyecto se acerca a un gate y no tienes claro si está listo?</h2>
+      <p class="intro" style="margin:0">Cuéntame en qué fase estás. En 20 minutos vemos si un diagnóstico tiene sentido, sin compromiso.</p>
+    </div>
+    <div class="ctas"><a class="btn brick" href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">Escribirme por LinkedIn</a><a class="btn ghost" href="#checklist">Empezar con el checklist</a></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>ProyectIA Studio · por Walter Becerra · Lima, Perú</span><span>Las demos y ejemplos usan datos ficticios. · <a href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">LinkedIn</a> · © 2026</span></div>
+</footer>
+
+<script>
+{
+  
+
+  const nf = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 0 });
+  const money = (v) => (v < 0 ? "−S/ " : "S/ ") + nf.format(Math.abs(v));
+  const pct = (v) => (v < 0 ? "−" : "") + nf.format(Math.abs(v * 100)) + " %";
+  const val = (id) => { const x = parseFloat(document.getElementById(id).value); return isFinite(x) ? x : 0; };
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  function calc() {
+    const p = val("c-p"), c = val("c-c"), B = val("c-b") * Math.max(1, val("c-w")), d = val("c-d") / 100, u = val("c-u") / 100, F = val("c-f");
+    const m = p - c, mp = p * (1 - d) - c;
+    const net = B * (1 + u) * mp - B * m - F;
+    const inv = B * (1 + u) * p * d + F;
+    const eq = mp > 0 && B > 0 ? (F + B * (m - mp)) / (B * mp) : null;
+    set("r-net", money(net));
+    document.getElementById("r-net").style.color = net < 0 ? "var(--bad)" : "var(--ok)";
+    set("r-roi", inv > 0 ? pct(net / inv) : "—");
+    set("r-eq", eq === null ? "No alcanza" : pct(Math.max(0, eq)));
+    const top = Math.max(u, eq === null ? u : eq, 0.01) * 1.15;
+    document.getElementById("m-bar").style.width = Math.min(100, (u / top) * 100) + "%";
+    const em = document.getElementById("m-eq");
+    em.hidden = eq === null;
+    if (eq !== null) em.style.left = Math.min(99, (Math.max(0, eq) / top) * 100) + "%";
+    set("r-txt", eq === null ? "Con este descuento cada unidad se vende bajo costo: ningún aumento de ventas la hace rentable."
+      : net >= 0 ? "Gana dinero: el aumento esperado (barra) supera el necesario (línea roja)."
+      : "Pierde dinero: necesitas vender " + pct(Math.max(0, eq)) + " más que lo normal y esperas " + pct(u) + ".");
+  }
+  document.querySelectorAll(".calc input").forEach((i) => i.addEventListener("input", calc));
+  calc();
+
+  const fig = document.getElementById("roadmap");
+  const lanes = [
+    { name: "Implementación ERP", bars: [["Diseño", 0, 0.2], ["Construcción", 0.2, 0.5], ["UAT", 0.5, 0.68], ["Cutover", 0.68, 0.78]], gates: [[0.2, "Alcance firmado"], [0.68, "UAT aprobada"]] },
+    { name: "Tablero de datos", bars: [["Modelo", 0.08, 0.3], ["Tablero", 0.3, 0.52], ["Adopción", 0.52, 0.86]], gates: [[0.52, "Primer comité"]] },
+    { name: "Plan comercial", bars: [["Análisis", 0.14, 0.3], ["Promoción piloto", 0.3, 0.48], ["Escalar", 0.62, 0.9]], gates: [[0.48, "ROI medido"]] }
+  ];
+  const HOY = 0.56;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  function draw() {
+    const W = fig.clientWidth, H = fig.clientHeight;
+    if (!W) return;
+    const narrow = W < 560;
+    const L = narrow ? 0 : 150, R = 64, T = 34, laneH = (H - T - 30) / lanes.length;
+    const x = (t) => L + t * (W - L - R);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="8" fill="var(--panel)"/>';
+    const months = ["Mes 1", "Mes 2", "Mes 3", "Mes 4", "Mes 5", "Mes 6"];
+    months.forEach((mo, i) => {
+      const xx = x(i / 6);
+      s += '<line x1="' + xx + '" y1="' + (T - 8) + '" x2="' + xx + '" y2="' + (H - 22) + '" stroke="var(--line)"/>';
+      if (!narrow || i % 2 === 0) s += '<text x="' + (xx + 6) + '" y="' + (T - 14) + '" fill="var(--mute)">' + mo + "</text>";
+    });
+    lanes.forEach((ln, i) => {
+      const y0 = T + i * laneH, by = y0 + (narrow ? 22 : laneH * 0.28), bh = Math.min(26, laneH * 0.34);
+      if (narrow) s += '<text x="8" y="' + (y0 + 14) + '" fill="var(--ink)" font-weight="700">' + esc(ln.name) + "</text>";
+      else s += '<text x="12" y="' + (by + bh / 2 + 5) + '" fill="var(--ink)" font-weight="700">' + esc(ln.name) + "</text>";
+      ln.bars.forEach((b, j) => {
+        const x0 = x(b[1]), x1 = x(b[2]), done = b[2] <= HOY, part = b[1] < HOY && b[2] > HOY;
+        s += '<rect x="' + x0 + '" y="' + by + '" width="' + Math.max(2, x1 - x0 - 3) + '" height="' + bh + '" rx="3" fill="' + (done ? "var(--bar1)" : "var(--sky)") + '"/>';
+        if (part) s += '<rect x="' + x0 + '" y="' + by + '" width="' + Math.max(2, x(HOY) - x0) + '" height="' + bh + '" rx="3" fill="var(--bar1)"/>';
+        const lw = b[0].length * 7.4 + 12;
+        if (x1 - x0 > lw) {
+          const tx = '<text x="' + (x0 + 8) + '" y="' + (by + bh / 2 + 5) + '" fill="';
+          if (part) {
+            const cid = "cp" + i + "_" + j;
+            s += '<clipPath id="' + cid + '"><rect x="' + x0 + '" y="' + by + '" width="' + Math.max(2, x(HOY) - x0) + '" height="' + bh + '"/></clipPath>';
+            s += tx + 'var(--ink)">' + esc(b[0]) + "</text>";
+            s += tx + 'var(--bg)" clip-path="url(#' + cid + ')">' + esc(b[0]) + "</text>";
+          } else s += tx + (done ? "var(--bg)" : "var(--ink)") + '">' + esc(b[0]) + "</text>";
+        }
+      });
+      ln.gates.forEach((g) => {
+        const gx = x(g[0]), gy = by + bh + 12;
+        s += '<rect x="' + (gx - 6) + '" y="' + (gy - 6) + '" width="12" height="12" transform="rotate(45 ' + gx + " " + gy + ')" fill="' + (g[0] <= HOY ? "var(--ink)" : "var(--panel)") + '" stroke="var(--ink)" stroke-width="1.5"/>';
+        if (!narrow && laneH > 70) s += '<text x="' + (gx + 12) + '" y="' + (gy + 5) + '" fill="var(--mute)">' + esc(g[1]) + "</text>";
+      });
+    });
+    const hx = x(HOY);
+    s += '<line x1="' + hx + '" y1="' + (T - 8) + '" x2="' + hx + '" y2="' + (H - 22) + '" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4"/>';
+    s += '<text x="' + (hx + 6) + '" y="' + (H - 8) + '" fill="var(--amber-ink)" font-weight="700">Hoy</text>';
+    const gx = x(0.95);
+    s += '<line x1="' + gx + '" y1="' + (T - 4) + '" x2="' + gx + '" y2="' + (H - 22) + '" stroke="var(--amber)" stroke-width="2.5"/>';
+    s += '<path d="M' + gx + " " + (T - 4) + " l34 9 l-34 9 z" + '" fill="var(--amber)"/>';
+    s += '<text x="' + (gx - 6) + '" y="' + (H - 8) + '" fill="var(--amber-ink)" font-weight="700" text-anchor="end">Go-live</text>';
+    fig.innerHTML = s + "</svg>";
+  }
+  const ro = new ResizeObserver(draw);
+  ro.observe(fig);
+  draw();
+}
+</script>
+</body>
+</html>

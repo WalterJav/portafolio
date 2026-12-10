@@ -1,0 +1,4 @@
+# Netlify publica solo la carpeta sitio/. No hay paso de construcción.
+[build]
+  publish = "sitio"
+  command = ""

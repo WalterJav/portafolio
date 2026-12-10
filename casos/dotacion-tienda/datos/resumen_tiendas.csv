@@ -1,0 +1,7 @@
+tienda,nombre,ciudad,ventas_pron,horas_actual,faltantes_actual,sobrantes_actual,cobertura_actual,horas_prop,faltantes_prop,sobrantes_prop,cobertura_prop,parttime_turnos,parttime_personas,venta_hh_actual,venta_hh_prop
+T01,Andina Centro,Lima,636651,798,95,95,88.1,782,37,21,95.4,62,13,798,814
+T02,Andina Costa Verde,Lima,601919,714,63,95,90.8,668,30,16,95.6,50,10,843,901
+T03,Andina Plaza Norte,Lima,501456,672,94,72,86.5,680,33,19,95.2,50,10,746,737
+T04,Andina Cayma,Arequipa,383981,546,77,40,86.8,568,28,13,95.2,37,8,703,676
+T05,Andina Primavera,Trujillo,332217,546,51,50,90.7,530,25,8,95.4,29,6,608,627
+T06,Andina El Chipe,Piura,280087,504,42,39,91.7,496,19,8,96.3,25,5,556,565
