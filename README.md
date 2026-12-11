@@ -23,11 +23,12 @@ Están en la web y en [`sitio/descargas`](sitio/descargas):
 ## Cómo está organizado
 
 ```
-sitio/   La web publicada en Netlify: HTML, SVG y JavaScript, sin frameworks.
-casos/   Detalle de cada caso: datos, guías y prompts.
+sitio/          La web publicada en Netlify: HTML, SVG y JavaScript, sin frameworks.
+construccion/   Fuente de la web y scripts en Python que generan sitio/, los datos y los Excel.
+casos/          Detalle de cada caso: datos, guías, prompts y entregables.
 ```
 
-Netlify publica la carpeta `sitio/` (ver `netlify.toml`). Cada cambio que se sube a este repositorio actualiza la web.
+La web se genera con `python construccion/construir_sitio_netlify.py`. Netlify publica la carpeta `sitio/` (ver `netlify.toml`), y cada cambio que se sube a este repositorio actualiza la web.
 
 ## Contacto
 
