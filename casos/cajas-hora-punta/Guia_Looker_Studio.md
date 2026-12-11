@@ -18,7 +18,7 @@ Antes de empezar, lee [`resultados_modelo.md`](resultados_modelo.md): ahí está
 > Si prefieres Google Sheets, antes de importar cambia la configuración regional de la hoja a **Estados Unidos** (Archivo → Configuración). Con la configuración de Perú, los decimales con punto se leen como texto.
 
 **Tipos de campo que hay que revisar en `operacion_hora`:**
-- `fecha`: Fecha (AAAAMMDD).
+- `fecha`: déjalo como Texto. La subida de CSV no reconoce el formato `2026-09-07`, así que crea el campo calculado **Fecha (dia)** = `PARSE_DATE("%Y-%m-%d", fecha)` y úsalo en los gráficos de tiempo y en el control de periodo.
 - `hora`, `dia_num`, `semana`, `semana_piloto`: Número, sin agregación.
 - `ciudad_pais`: Geo → Ciudad.
 - Las métricas (`clientes`, `cajas_abiertas`, `reclamos`, `minutos_espera_total`, etc.): Número con agregación **Suma**.
