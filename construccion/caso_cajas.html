@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caso: cajas en hora punta · ProyectIA Studio</title>
+<meta name="description" content="Caso demo: la demanda de la hora punta sube hasta 111 % y las cajas solo 20 %. Diagnóstico, simulador de cajas, tablero con alertas y plan piloto de 4 semanas.">
+<link rel="canonical" href="https://proyectiastudio.com/caso-cajas.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Caso: cajas en hora punta · ProyectIA Studio">
+<meta property="og:description" content="Que la dotación de cajas siga a la demanda: espera de 13 a menos de 5 minutos en hora punta. Caso demo.">
+<meta property="og:url" content="https://proyectiastudio.com/caso-cajas.html">
+<meta property="og:image" content="https://proyectiastudio.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mismo sistema visual que caso-dotacion.html.
+   IDEA: la hora punta de una tienda, abierta en cuatro vistas: diagnóstico, simulador, tablero del jefe de tienda y piloto.
+   COLOR: ámbar = cajas actuales, azul = propuesta, rojo = alerta de cola. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f8,#0c1a1f);--panel:light-dark(#ffffff,#132830);--ink:light-dark(#0f2a33,#e8f0f2);--mute:light-dark(#4c6670,#9db3ba);--line:light-dark(#d5e0e3,#24414a);--brick:light-dark(#12505f,#2a8c9f);--brickbg:light-dark(#dcebee,#16343c);--amber-ink:light-dark(#a86600,#f2b552);
+--s-req:light-dark(#d5e0e3,#2d4c56);--s-act:light-dark(#d98a00,#c98516);--s-prop:light-dark(#0e7fa6,#2a9fcc);
+--ok:light-dark(#1d7a46,#4cc38a);--okbg:light-dark(#e3f3ea,#133a28);--warn:light-dark(#a86600,#f2b552);--warnbg:light-dark(#fdf1dc,#3a2c10);--bad:light-dark(#b42318,#f97066);--badbg:light-dark(#fde8e6,#3d1b18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-weight:800;text-decoration:none}.brand em{font-style:normal;color:var(--amber-ink)}.brand span{font-weight:500;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);background:var(--brickbg);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+h3{margin:0 0 6px;font-size:18px}
+.lede{font-size:18px;color:var(--mute);margin:0;max-width:62ch}
+.intro{color:var(--mute);margin:0 0 22px;max-width:66ch}
+.note{font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tile .k{font-size:13px;color:var(--mute);margin-bottom:6px}
+.tile .v{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile .v small{font-size:15px;font-weight:600;color:var(--mute)}
+.tile .d{font-size:13px;margin-top:6px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:600 14px "Manrope",system-ui;padding:8px 14px;border:0;background:transparent;color:var(--mute);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--brick);color:#fff}
+input[type=range]{width:min(320px,100%);accent-color:var(--s-prop);min-height:40px}
+.seg button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--s-prop);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:4px 0 8px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.l{height:0;border-top:3px solid;border-radius:0}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:12px "Manrope",system-ui;fill:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:700}
+.tablewrap{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.kpi .v small{font-size:14px;font-weight:600;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-top:4px}
+.b-ok{color:var(--ok);background:var(--okbg)}.b-warn{color:var(--warn);background:var(--warnbg)}.b-bad{color:var(--bad);background:var(--badbg)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:600}
+.alerts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.alert{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.alert b{white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps>div{padding:18px 18px 6px 0;border-right:1px solid var(--line)}.steps>div+div{padding-left:18px}.steps>div:last-child{border-right:0}
+.steps b{display:block;font-size:13px;color:var(--brick);margin-bottom:4px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+ul.clean{margin:0;padding-left:18px;color:var(--mute)}ul.clean li{margin:4px 0}
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .k{font-size:13px;color:var(--brick);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:6px;font:700 15px/1.2 "Manrope",system-ui;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);margin-top:auto;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--ink)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .intro{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.dark .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps>div,.steps>div+div{padding:16px 12px 8px 0;border-right:0}.goals,.deliv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tiles,.steps,.kpis{grid-template-columns:minmax(0,1fr)}.tile .v{font-size:26px}.chart{height:260px}}
+</style>
+</head>
+<body>
+<nav class="nav band" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="index.html">Proyect<em>IA</em> Studio <span>· por Walter Becerra</span></a>
+    <div class="links"><a href="index.html#herramientas">Herramientas</a><a href="index.html#casos">Casos</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></div>
+  </div>
+</nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="tag">Caso demo · operaciones retail · datos ilustrativos</span>
+    <h1>Que la dotación de cajas siga a la demanda</h1>
+    <p class="lede">Una tienda de 6 a 8 p. m. El viernes y el sábado llegan casi el doble de clientes que de lunes a jueves, pero se abren casi las mismas cajas. Diagnóstico, simulador, tablero con alertas y plan piloto.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</header>
+
+<section class="band" id="diagnostico">
+  <div class="wrap">
+    <h2>1 · El problema</h2>
+    <p class="intro">La dotación es fija; la demanda, no. Cada caja atiende casi el doble el viernes y el sábado, y la tienda no tiene cómo anticipar cuántas cajas abrir.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Clientes por caja por hora, de 6 a 8 p. m.</h3>
+        <div class="legend" aria-hidden="true"><span><i style="background:var(--s-act)"></i>Situación actual</span><span><i style="background:var(--okbg);border:1px dashed var(--ok)"></i>Rango objetivo: 18 a 20</span></div>
+        <div class="chart" id="ch-diag" role="img" aria-label="Clientes por caja por hora: 18 de lunes a jueves, 32 el viernes y 32 el sábado. El rango objetivo es de 18 a 20."></div>
+      </div>
+      <div class="panel">
+        <h3>Datos de la franja 6–8 p. m.</h3>
+        <div class="tablewrap"><table id="t-diag"></table></div>
+        <p class="note" style="margin-top:12px">La demanda sube 78 % el viernes y 111 % el sábado; las cajas, 0 % y 20 %.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="simulador">
+  <div class="wrap">
+    <h2>2 · Simulador: ¿cuántas cajas abrir?</h2>
+    <p class="intro">Elige el día y mueve las cajas abiertas. La regla propuesta es simple: <strong>cajas necesarias = clientes por hora ÷ 20</strong>, redondeado hacia arriba.</p>
+    <div class="panel">
+      <div class="filters">
+        <label>Día<span class="seg" role="group" aria-label="Día" id="sim-day"></span></label>
+        <label for="sim-c">Cajas abiertas: <strong id="sim-cv"></strong><input type="range" id="sim-c" min="3" max="12" step="1"></label>
+      </div>
+      <div class="two">
+        <div class="kpis" aria-live="polite" id="sim-kpis"></div>
+        <div>
+          <div class="kpis" id="sim-rule"></div>
+          <div class="verdict" id="sim-verdict" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">La espera y los reclamos son una estimación lineal entre el punto de lunes a jueves y el punto actual de cada día. Sirve para conversar la decisión; en el piloto se reemplaza por la medición real.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="tablero">
+  <div class="wrap">
+    <h2>3 · Tablero del jefe de tienda</h2>
+    <p class="intro">Cajas requeridas contra programadas, hora por hora, con alerta automática cuando la demanda supera a las cajas. Así se ve el tablero que propongo.</p>
+    <div class="panel">
+      <div class="filters">
+        <label>Día<span class="seg" role="group" aria-label="Día del tablero" id="tb-day"></span></label>
+        <label>Programación<span class="seg" role="group" aria-label="Programación" id="tb-plan"><button type="button" data-v="act" aria-pressed="true">Actual</button><button type="button" data-v="prop" aria-pressed="false">Propuesta</button></span></label>
+        <span class="note" id="tb-sum" aria-live="polite"></span>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--s-req)"></i>Cajas requeridas (clientes ÷ 20)</span>
+        <span><i class="l" style="border-color:var(--s-act)"></i>Cajas programadas hoy</span>
+        <span><i class="l" style="border-color:var(--s-prop)"></i>Cajas con la propuesta</span>
+        <span><i style="background:var(--bad)"></i>Alerta: faltan cajas</span>
+      </div>
+      <div class="two">
+        <div class="chart" id="ch-tb" role="img" aria-label="Cajas requeridas por hora contra cajas programadas"></div>
+        <div>
+          <h3>Alertas del día</h3>
+          <div class="alerts" id="tb-alerts" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Solo la franja de 6 a 8 p. m. viene del enunciado del caso. El resto de horas usa un perfil ilustrativo para mostrar cómo funcionaría el tablero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="piloto">
+  <div class="wrap">
+    <h2>4 · Plan piloto de 4 semanas</h2>
+    <p class="intro">Primero en una tienda; luego se replica en las que tienen el mismo patrón de colas.</p>
+    <div class="steps">
+      <div><b>Semanas 1–2 · Línea base</b><p>Medir clientes, espera y reclamos por hora.</p></div>
+      <div><b>Semanas 3–4 · Aplicar</b><p>Nueva dotación, la regla ÷ 20 y la alerta, viernes y sábado.</p></div>
+      <div><b>Cierre</b><p>Comparar antes y después; ajustar el estándar con el jefe de tienda y los cajeros.</p></div>
+      <div><b>Escalar</b><p>Replicar en tiendas con el mismo patrón de colas.</p></div>
+    </div>
+    <div class="goals">
+      <div class="tile"><div class="k">Espera promedio en hora punta</div><div class="v">≤ 5 <small>min</small></div><div class="d">Hoy: 11 min el viernes y 13 el sábado</div></div>
+      <div class="tile"><div class="k">Reclamos por demora por franja</div><div class="v">3–5</div><div class="d">Hoy: 15 el viernes y 21 el sábado</div></div>
+      <div class="tile"><div class="k">Clientes por caja por hora</div><div class="v">18–20</div><div class="d">Sin colas y sin sobredotar</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div class="panel">
+      <h3>Acciones inmediatas</h3>
+      <ul class="clean">
+        <li>8 a 9 cajas el viernes y 10 el sábado, de 6 a 8 p. m.</li>
+        <li>Personal polivalente: de piso o reposición a cajas.</li>
+        <li>Refrigerios fuera de la hora punta.</li>
+        <li>Fila única y cajero de apoyo.</li>
+        <li>Promover el autoservicio, si existe.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Datos que revisaría antes de escalar</h3>
+      <ul class="clean">
+        <li>Clientes cada 15 o 30 minutos, para ubicar el pico exacto.</li>
+        <li>Tiempo de atención y tamaño de canasta.</li>
+        <li>Turnos, refrigerios y ausentismo.</li>
+        <li>Uso de cajas de autoservicio.</li>
+        <li>Quincena, campañas y feriados.</li>
+        <li>Abandono de cola y ventas perdidas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Entregables del caso</h2>
+    <p class="intro">Todo funciona con datos ilustrativos y se puede adaptar a una operación real.</p>
+    <div class="deliv">
+      <div class="card"><h3>Regla de dotación de cajas</h3><p>Cajas necesarias = clientes por hora ÷ 20. Sirve para programar la semana y para decidir en el momento cuántas cajas abrir.</p><a class="btn ghost" href="#simulador">Probar el simulador</a></div>
+      <div class="card"><h3>Tablero con alertas</h3><p>Cajas requeridas contra programadas por hora, con alerta cuando faltan o sobran cajas. Pensado para el jefe de tienda.</p><a class="btn ghost" href="#tablero">Ver el tablero</a></div>
+      <div class="card"><h3>Plan piloto con metas</h3><p>Cuatro semanas en una tienda: línea base, aplicación, comparación y escalamiento, con metas de espera, reclamos y clientes por caja.</p><a class="btn ghost" href="#piloto">Ver el plan</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center">
+    <div>
+      <h2>¿Tus clientes hacen cola en la hora punta?</h2>
+      <p class="intro" style="margin:0">Con tus datos de clientes por hora medimos la línea base y armamos la regla, el tablero y el piloto en cuatro semanas.</p>
+    </div>
+    <div><a class="btn" href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">Conversemos por LinkedIn</a></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px">
+  <div class="wrap"><span>ProyectIA Studio · por Walter Becerra · Lima, Perú</span><span>Caso de ejercicio con datos ilustrativos: no representa a ninguna empresa real.</span></div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const RATE = 20;              // clientes por caja por hora (regla propuesta)
+  const DAYS = {
+    lj:  {label:"Lun–Jue", full:"lunes a jueves", clientes:90,  cajas:5, espera:4,  reclamos:3,  propuesta:5},
+    vie: {label:"Viernes", full:"viernes",        clientes:160, cajas:5, espera:11, reclamos:15, propuesta:8},
+    sab: {label:"Sábado",  full:"sábado",         clientes:190, cajas:6, espera:13, reclamos:21, propuesta:10}
+  };
+  const BASE = DAYS.lj;                         // punto de referencia (18 clientes/caja)
+  const BASE_CPC = BASE.clientes / BASE.cajas;  // 18
+  // Perfil horario ilustrativo: 1.0 = franja del enunciado (6–8 p. m.)
+  const HOURS = [16,17,18,19,20,21];
+  const PROFILE = {16:.55,17:.75,18:1,19:1,20:.7,21:.45};
+
+  function est(d, cajas){
+    const day = DAYS[d], cpc = day.clientes / cajas;
+    const cpcNow = day.clientes / day.cajas;
+    const span = cpcNow - BASE_CPC;
+    const sEsp = span > 0 ? (day.espera - BASE.espera) / span : (DAYS.vie.espera - BASE.espera) / (DAYS.vie.clientes/DAYS.vie.cajas - BASE_CPC);
+    const sRec = span > 0 ? (day.reclamos - BASE.reclamos) / span : (DAYS.vie.reclamos - BASE.reclamos) / (DAYS.vie.clientes/DAYS.vie.cajas - BASE_CPC);
+    return {cpc, espera: Math.max(1, BASE.espera + sEsp * (cpc - BASE_CPC)), reclamos: Math.max(0, BASE.reclamos + sRec * (cpc - BASE_CPC))};
+  }
+  const fmt = (n, d=0) => n.toLocaleString("es-PE",{minimumFractionDigits:d,maximumFractionDigits:d});
+  const el = (tag, attrs={}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+  // ---------- Tiles ----------
+  const pct = (a,b) => Math.round((a/b - 1) * 100);
+  $("tiles").innerHTML = [
+    ["Demanda en hora punta", `+${pct(DAYS.vie.clientes,BASE.clientes)}–${pct(DAYS.sab.clientes,BASE.clientes)} <small>%</small>`, "Viernes y sábado contra lunes a jueves"],
+    ["Cajas abiertas", `${pct(DAYS.vie.cajas,BASE.cajas)}–${pct(DAYS.sab.cajas,BASE.cajas)} <small>% más</small>`, "La dotación casi no se mueve"],
+    ["Espera el sábado", `${DAYS.sab.espera} <small>min</small>`, "Meta: 5 minutos o menos"],
+    ["Reclamos el sábado", `${DAYS.sab.reclamos}`, "Meta: 3 a 5 por franja"]
+  ].map(([k,v,d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+  // ---------- Diagnóstico ----------
+  const keys = Object.keys(DAYS);
+  $("t-diag").innerHTML = `<thead><tr><th scope="col">Indicador</th>${keys.map(k=>`<th scope="col">${DAYS[k].label}</th>`).join("")}</tr></thead><tbody>`
+    + [["Clientes por hora", k=>DAYS[k].clientes],
+       ["Cajas abiertas", k=>DAYS[k].cajas],
+       ["Clientes por caja por hora", k=>fmt(DAYS[k].clientes/DAYS[k].cajas)],
+       ["Espera promedio", k=>DAYS[k].espera+" min"],
+       ["Reclamos por demora", k=>DAYS[k].reclamos]]
+      .map(([n,f]) => `<tr><td>${n}</td>${keys.map(k=>`<td>${f(k)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+
+  function drawDiag(){
+    const box = $("ch-diag"); box.innerHTML = "";
+    const W = box.clientWidth || 500, H = box.clientHeight || 300, m = {t:16,r:12,b:30,l:34};
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,"aria-hidden":"true"}, box);
+    const max = 40, y = v => m.t + (H-m.t-m.b) * (1 - v/max);
+    for (let v=0; v<=max; v+=10){ el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)"},svg); el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=v; }
+    el("rect",{x:m.l,y:y(20),width:W-m.l-m.r,height:y(18)-y(20),fill:"var(--okbg)",stroke:"var(--ok)","stroke-dasharray":"4 3"},svg);
+    const bw = (W-m.l-m.r)/keys.length;
+    keys.forEach((k,i) => {
+      const v = DAYS[k].clientes/DAYS[k].cajas, x = m.l + i*bw + bw*.22, w = bw*.56;
+      const r = el("rect",{x,y:y(v),width:w,height:y(0)-y(v),rx:4,fill:"var(--s-act)"},svg);
+      el("title",{},r).textContent = `${DAYS[k].label}: ${fmt(v)} clientes por caja por hora`;
+      el("text",{x:x+w/2,y:y(v)-6,"text-anchor":"middle",style:"font-weight:700;fill:var(--ink)"},svg).textContent = fmt(v);
+      el("text",{x:x+w/2,y:H-8,"text-anchor":"middle"},svg).textContent = DAYS[k].label;
+    });
+  }
+
+  // ---------- Simulador ----------
+  let simDay = "sab";
+  function seg(container, onPick, current){
+    container.innerHTML = keys.map(k=>`<button type="button" data-v="${k}" aria-pressed="${k===current}">${DAYS[k].label}</button>`).join("");
+    container.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; container.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); onPick(b.dataset.v); });
+  }
+  const badge = (ok, warn, txt) => `<span class="badge ${ok?"b-ok":warn?"b-warn":"b-bad"}">${txt}</span>`;
+  function renderSim(){
+    const d = DAYS[simDay], c = +$("sim-c").value, r = est(simDay, c), need = Math.ceil(d.clientes / RATE);
+    $("sim-cv").textContent = c;
+    const okE = r.espera <= 5.05, okR = r.reclamos <= 5.05, okC = r.cpc >= 17.5 && r.cpc <= 20.5, low = r.cpc < 17.5;
+    $("sim-kpis").innerHTML =
+      `<div class="kpi"><div class="k">Clientes por caja por hora</div><div class="v">${fmt(r.cpc)}</div>${badge(okC, low, okC?"En rango 18–20":low?"Sobredotado":"Sobre el rango")}</div>`+
+      `<div class="kpi"><div class="k">Espera estimada</div><div class="v">${fmt(r.espera,1)} <small>min</small></div>${badge(okE,false,okE?"Cumple ≤ 5 min":"Sobre la meta")}</div>`+
+      `<div class="kpi"><div class="k">Reclamos estimados por franja</div><div class="v">${fmt(r.reclamos)}</div>${badge(okR,false,okR?"Cumple 3–5":"Sobre la meta")}</div>`+
+      `<div class="kpi"><div class="k">Clientes por hora (${d.full})</div><div class="v">${d.clientes}</div><span class="badge b-warn">Hoy: ${d.cajas} cajas</span></div>`;
+    $("sim-rule").innerHTML =
+      `<div class="kpi"><div class="k">Cajas por la regla ÷ 20</div><div class="v">${need}</div></div>`+
+      `<div class="kpi"><div class="k">Diferencia con lo elegido</div><div class="v">${c-need>0?"+":""}${c-need}</div></div>`;
+    const v = $("sim-verdict");
+    if (c < need){ v.className="verdict b-bad"; v.textContent = `Faltan ${need-c} caja(s): habrá cola. Mover personal polivalente a cajas o programar part-time de 4 h para la franja.`; }
+    else if (c > need + 1){ v.className="verdict b-warn"; v.textContent = `Sobran ${c-need} caja(s): hay personal ocioso que puede volver a piso o reposición.`; }
+    else { v.className="verdict b-ok"; v.textContent = `Dotación adecuada: ${c} cajas atienden la demanda sin colas y sin sobredotar.`; }
+  }
+  seg($("sim-day"), k => { simDay = k; $("sim-c").value = DAYS[k].cajas; renderSim(); }, simDay);
+  $("sim-c").value = DAYS[simDay].cajas;
+  $("sim-c").addEventListener("input", renderSim);
+
+  // ---------- Tablero ----------
+  let tbDay = "sab", tbPlan = "act";
+  function rows(k){
+    const d = DAYS[k];
+    return HOURS.map(h => {
+      const cli = Math.round(d.clientes * PROFILE[h]);
+      const req = Math.ceil(cli / RATE);
+      return {h, cli, req, act: d.cajas, prop: req};
+    });
+  }
+  function drawTb(){
+    const box = $("ch-tb"); box.innerHTML = "";
+    const R = rows(tbDay);
+    const W = box.clientWidth || 600, H = box.clientHeight || 300, m = {t:16,r:12,b:30,l:30};
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,"aria-hidden":"true"}, box);
+    const max = 12, y = v => m.t + (H-m.t-m.b) * (1 - v/max), bw = (W-m.l-m.r)/R.length;
+    for (let v=0; v<=max; v+=3){ el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)"},svg); el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=v; }
+    R.forEach((r,i) => {
+      const prog = tbPlan==="act" ? r.act : r.prop, short = r.req > prog;
+      const x = m.l + i*bw + bw*.18, w = bw*.64;
+      const rect = el("rect",{x,y:y(r.req),width:w,height:y(0)-y(r.req),rx:4,fill: short ? "var(--bad)" : "var(--s-req)"},svg);
+      el("title",{},rect).textContent = `${r.h}:00–${r.h+1}:00 · ${r.cli} clientes · requeridas ${r.req} · programadas ${prog}`;
+      el("text",{x:x+w/2,y:y(r.req)-6,"text-anchor":"middle",style:"font-weight:700;fill:var(--ink)"},svg).textContent = r.req;
+      el("text",{x:x+w/2,y:H-8,"text-anchor":"middle"},svg).textContent = `${r.h}h`;
+    });
+    const line = (key,color,dash) => {
+      let p = ""; R.forEach((r,i)=>{ const x0 = m.l+i*bw, x1 = x0+bw; p += `${i?"L":"M"}${x0} ${y(r[key])}H${x1}`; });
+      el("path",{d:p,fill:"none",stroke:color,"stroke-width":3,"stroke-dasharray":dash||""},svg);
+    };
+    line("act","var(--s-act)", tbPlan==="act" ? "" : "6 4");
+    if (tbPlan==="prop") line("prop","var(--s-prop)");
+    const tot = k => R.reduce((s,r)=>s+r[k],0);
+    $("tb-sum").textContent = `Caja-horas de 4 a 10 p. m.: requeridas ${tot("req")} · programadas hoy ${tot("act")} · con la propuesta ${tot("prop")}`;
+    const al = R.map(r => {
+      const prog = tbPlan==="act" ? r.act : r.prop, gap = r.req - prog;
+      if (gap > 0) return `<div class="alert b-bad"><b>${r.h}:00</b><span>Faltan ${gap} caja(s) para ${r.cli} clientes. Abrir caja con personal polivalente.</span></div>`;
+      if (gap < -1) return `<div class="alert b-warn"><b>${r.h}:00</b><span>Sobran ${-gap} caja(s). Liberar personal a piso o reposición.</span></div>`;
+      return "";
+    }).join("");
+    $("tb-alerts").innerHTML = al || `<div class="alert b-ok"><b>OK</b><span>Las cajas programadas cubren la demanda en todas las horas.</span></div>`;
+  }
+  seg($("tb-day"), k => { tbDay = k; drawTb(); }, tbDay);
+  $("tb-plan").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; $("tb-plan").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); tbPlan = b.dataset.v; drawTb(); });
+
+  const drawAll = () => { drawDiag(); drawTb(); };
+  renderSim(); drawAll();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(drawAll, 120); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caso: dotación de tienda según la demanda · ProyectIA Studio</title>
+<meta name="description" content="Caso demo con datos ficticios: pronóstico de demanda por hora, personal requerido vs. programado y solicitud de part-time para 6 tiendas retail.">
+<link rel="canonical" href="__DOMINIO__/caso-dotacion.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Caso: dotación de tienda según la demanda · ProyectIA Studio">
+<meta property="og:description" content="Mismas horas de personal, cobertura de 88.9 % a 95.5 %. Caso demo con datos ficticios.">
+<meta property="og:url" content="__DOMINIO__/caso-dotacion.html">
+<meta property="og:image" content="__DOMINIO__/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a consultant's case file: plain, numeric, honest about being synthetic
+   IDEA one store-week laid open: demand by hour against the people on the floor
+   PICTURE hourly staffing chart (required vs. current vs. proposed) and a day x hour gap map
+   COLOUR cool white ground, petrol ink; amber = current roster, blue = proposal, red/blue diverging gaps
+   TYPE Manrope display + text
+   LAYOUT laptop: header, 4 outcome tiles, method strip, interactive demo, results table, deliverables; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f8,#0c1a1f);--panel:light-dark(#ffffff,#132830);--ink:light-dark(#0f2a33,#e8f0f2);--mute:light-dark(#4c6670,#9db3ba);--line:light-dark(#d5e0e3,#24414a);--brick:light-dark(#12505f,#2a8c9f);--brickbg:light-dark(#dcebee,#16343c);--amber-ink:light-dark(#a86600,#f2b552);
+--s-req:light-dark(#d5e0e3,#24414a);--s-act:light-dark(#d98a00,#c98516);--s-prop:light-dark(#0e7fa6,#2a9fcc);
+--g-3:light-dark(#b42318,#f97066);--g-2:light-dark(#e0705f,#c2453a);--g-1:light-dark(#f4b8ae,#6b2c28);--g0:light-dark(#eef2f3,#1a323a);--g1:light-dark(#b9ddea,#1e4e5e);--g2:light-dark(#6db8d3,#2a7fa0);--g3:light-dark(#0e7fa6,#3db5e0);
+--on-g:light-dark(#0f2a33,#e8f0f2);--on-gs:light-dark(#ffffff,#0c1a1f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-weight:800;text-decoration:none}.brand em{font-style:normal;color:var(--amber-ink)}.brand span{font-weight:500;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brick);background:var(--brickbg);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+h3{margin:0 0 6px;font-size:18px}
+.lede{font-size:18px;color:var(--mute);margin:0;max-width:62ch}
+.intro{color:var(--mute);margin:0 0 22px;max-width:66ch}
+.note{font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tile .k{font-size:13px;color:var(--mute);margin-bottom:6px}
+.tile .v{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile .v small{font-size:15px;font-weight:600;color:var(--mute)}
+.tile .d{font-size:13px;margin-top:6px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps>div{padding:18px 18px 6px 0;border-right:1px solid var(--line)}.steps>div+div{padding-left:18px}.steps>div:last-child{border-right:0}
+.steps b{display:block;font-size:13px;color:var(--brick);margin-bottom:4px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select{font:15px "Manrope",system-ui;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:40px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:600 14px "Manrope",system-ui;padding:8px 12px;border:0;background:transparent;color:var(--mute);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--brick);color:#fff}
+select:focus-visible,.seg button:focus-visible,a:focus-visible{outline:3px solid var(--s-prop);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:4px 0 8px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.l{height:0;border-top:3px solid;border-radius:0}
+.chart{position:relative;height:320px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:12px "Manrope",system-ui;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.heat{display:grid;grid-template-columns:40px repeat(12,minmax(0,1fr));gap:2px;font-size:12px}
+.heat div{text-align:center;padding:6px 0;border-radius:3px}
+.heat .hd{color:var(--mute);background:none;padding:2px 0}
+.hl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.hl span{display:inline-block;width:22px;height:12px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:700}
+tr.tot td{font-weight:800}
+.tablewrap{overflow-x:auto}
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:6px;font:700 15px/1.2 "Manrope",system-ui;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);margin-top:auto;align-self:flex-start}
+.btn.ghost{background:transparent;color:var(--ink)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:14px}
+summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--ink);margin:12px 0 0}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .intro{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.dark .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps>div,.steps>div+div{padding:16px 12px 8px 0;border-right:0}.two,.deliv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tiles,.steps{grid-template-columns:minmax(0,1fr)}.tile .v{font-size:26px}.chart{height:280px}.heat{font-size:10px;grid-template-columns:32px repeat(12,minmax(0,1fr))}.heat div{padding:5px 0}}
+</style>
+</head>
+<body>
+<nav class="nav band" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="index.html">Proyect<em>IA</em> Studio <span>· por Walter Becerra</span></a>
+    <div class="links"><a href="index.html#herramientas">Herramientas</a><a href="index.html#casos">Casos</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></div>
+  </div>
+</nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="tag">Caso demo · operaciones retail · datos ficticios</span>
+    <h1>Dotación de tienda según la demanda</h1>
+    <p class="lede">¿Cuántas personas necesita cada tienda, cada día y cada hora, y qué personal hay que pedir? Simulación con una cadena ficticia de 6 tiendas y 12 semanas de ventas por hora generadas para el ejercicio.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>El problema</h2>
+    <p class="intro">La plantilla se arma con dos turnos fijos (10–16 y 16–22) y el mismo número de personas toda la semana, calculado con el promedio. Resultado: colas en el almuerzo, en la salida del trabajo y el fin de semana, y gente sin tráfico a media mañana o un martes. El costo de las horas es el mismo; lo que falla es <em>dónde</em> están.</p>
+    <div class="steps">
+      <div><b>1 · Pronosticar</b><p>Tickets y ventas por tienda, día y hora: promedio ponderado de 4 semanas × tendencia.</p></div>
+      <div><b>2 · Convertir en personas</b><p>Cajeros = tickets ÷ 24 por hora; piso = ventas ÷ S/ 3,200 por hora; con mínimos por hora.</p></div>
+      <div><b>3 · Comparar</b><p>Requerido vs. programado: horas que faltan y horas que sobran, hora por hora.</p></div>
+      <div><b>4 · Solicitar</b><p>Turnos ajustados por día y part-time de 4 h solo donde el pico lo justifica.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="demo">
+  <div class="wrap">
+    <h2>Explora una tienda</h2>
+    <p class="intro">Elige una tienda y un día. Las barras son las personas que la demanda necesita; las líneas, las que hay con la plantilla actual y con la propuesta.</p>
+    <div class="panel">
+      <div class="filters">
+        <label for="f-t">Tienda<select id="f-t"></select></label>
+        <label for="f-d">Día<select id="f-d"></select></label>
+        <span class="note" id="f-sum" aria-live="polite"></span>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--s-req)"></i>Requerido por la demanda</span>
+        <span><i class="l" style="border-color:var(--s-act);border-top-style:dashed"></i>Programado actual</span>
+        <span><i class="l" style="border-color:var(--s-prop)"></i>Propuesta</span>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="Personal requerido, programado y propuesto por hora"></div>
+    </div>
+
+    <div class="two" style="margin-top:18px">
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0">Mapa de brechas de la semana</h3>
+          <div class="seg" role="group" aria-label="Plantilla a mostrar"><button type="button" id="m-a" aria-pressed="true">Actual</button><button type="button" id="m-p" aria-pressed="false">Propuesta</button></div>
+        </div>
+        <div class="heat" id="heat" role="table" aria-label="Personas programadas menos requeridas por día y hora"></div>
+        <div class="hl" aria-hidden="true">Faltan<span style="background:var(--g-3)"></span><span style="background:var(--g-2)"></span><span style="background:var(--g-1)"></span><span style="background:var(--g0)"></span><span style="background:var(--g1)"></span><span style="background:var(--g2)"></span><span style="background:var(--g3)"></span>Sobran</div>
+      </div>
+      <div class="panel">
+        <h3>Lo que pasa en esta tienda</h3>
+        <div id="store-kpis"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Resultados por tienda</h2>
+    <p class="intro">Semana simulada del 7 al 13 de diciembre. Cobertura = horas requeridas que quedan cubiertas.</p>
+    <div class="panel tablewrap"><table id="res"></table></div>
+    <details>
+      <summary>¿Qué tan bueno es el pronóstico?</summary>
+      <p class="intro" style="margin:10px 0 0">Se pronosticó la última semana del histórico usando solo las anteriores y se comparó con lo real. Error medio por hora (MAPE): <b id="mape-m"></b> con el modelo frente a <b id="mape-n"></b> copiando "la misma hora de la semana pasada". Un modelo más fino (feriados, clima, campañas, gradient boosting) es el siguiente paso, pero este ya basta para mover personas a las horas correctas.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Entregables del caso</h2>
+    <p class="intro">Todo funciona con datos ficticios y se puede adaptar a una operación real.</p>
+    <div class="deliv">
+      <div class="card"><h3>Excel de dotación</h3><p>Parámetros editables, requerido vs. programado con fórmulas, resumen por tienda, mapa de brechas y solicitud de part-time.</p><a class="btn" href="descargas/Dotacion_Tienda_Demanda.xlsx" download>Descargar .xlsx</a></div>
+      <div class="card"><h3>Macro de solicitud</h3><p>VBA que recalcula la propuesta de turnos y la lista de part-time cuando cambias los parámetros. Se importa en el Excel con Alt+F11.</p><a class="btn ghost" href="descargas/Macro_SolicitudPersonal.bas" download>Descargar macro</a></div>
+      <div class="card"><h3>Asistente de IA</h3><p>Prompt que convierte el mapa de brechas en acciones con días, horas, costo y un mensaje para el jefe de tienda. No inventa cifras.</p><a class="btn ghost" href="#prompt">Ver el prompt</a></div>
+    </div>
+    <details id="prompt">
+      <summary>Prompt: analista de dotación de tienda</summary>
+      <pre id="prompt-txt">__PROMPT__</pre>
+    </details>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center">
+    <div>
+      <h2>¿Tus tiendas tienen gente donde está la demanda?</h2>
+      <p class="intro" style="margin:0">Con tus datos de ventas por hora armamos el pronóstico, el estándar y el primer mapa de brechas en dos semanas.</p>
+    </div>
+    <div><a class="btn" href="https://www.linkedin.com/in/javier-becerra-achulli/" target="_blank" rel="noopener">Conversemos por LinkedIn</a></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px">
+  <div class="wrap"><span>ProyectIA Studio · por Walter Becerra · Lima, Perú</span><span>Caso con datos ficticios: no representa a ninguna empresa real.</span></div>
+</footer>
+
+<script>
+{
+  const C = __CASO_JSON__;
+  const $ = (id) => document.getElementById(id);
+  const nf = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 1 });
+  const n0 = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 0 });
+  const G = C.global_;
+  const pct = (a, b) => Math.round(100 * (b - a) / a);
+  const tile = (k, a, b, d) => '<div class="tile"><div class="k">' + k + '</div><div class="v">' + b + ' <small>antes ' + a + '</small></div><div class="d">' + d + '</div></div>';
+  $("tiles").innerHTML =
+    tile("Cobertura de horas requeridas", nf.format(G.cobertura_actual) + " %", nf.format(G.cobertura_prop) + " %", "Más horas punta cubiertas") +
+    tile("Horas que faltaban", n0.format(G.faltantes_actual), n0.format(G.faltantes_prop), pct(G.faltantes_actual, G.faltantes_prop) + " % por semana") +
+    tile("Horas que sobraban", n0.format(G.sobrantes_actual), n0.format(G.sobrantes_prop), pct(G.sobrantes_actual, G.sobrantes_prop) + " % por semana") +
+    tile("Horas totales de personal", n0.format(G.horas_actual), n0.format(G.horas_prop), "Mismo presupuesto (" + nf.format(100 * (G.horas_prop - G.horas_actual) / G.horas_actual) + " %)");
+  $("mape-m").textContent = nf.format(G.mape_modelo) + " %";
+  $("mape-n").textContent = nf.format(G.mape_ingenuo) + " %";
+
+  const fT = $("f-t"), fD = $("f-d");
+  C.tiendas.forEach((t) => fT.add(new Option(t.nombre + " · " + t.ciudad, t.id)));
+  C.dias.forEach((d, i) => fD.add(new Option(d, i)));
+  fD.value = "5";
+  const rows = (t) => C.filas.filter((r) => r[0] === t);
+
+  // ---------- gráfico por hora ----------
+  const box = $("chart");
+  const tip = document.createElement("div");
+  tip.className = "tip";
+  box.appendChild(tip);
+  function draw() {
+    const t = fT.value, d = +fD.value;
+    const data = rows(t).filter((r) => r[1] === d);
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W) return;
+    const m = { l: 34, r: W < 520 ? 12 : 92, t: 12, b: 30 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const ymax = Math.max(...data.map((r) => Math.max(r[3], r[4], r[5]))) + 1;
+    const bw = iw / data.length;
+    const x = (i) => m.l + i * bw, y = (v) => m.t + ih - (v / ymax) * ih;
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '">';
+    for (let v = 0; v <= ymax; v += ymax > 14 ? 4 : 2) {
+      s += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)" stroke-width="1"/>';
+      s += '<text x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + "</text>";
+    }
+    data.forEach((r, i) => {
+      const h = Math.max(0, y(0) - y(r[3]));
+      s += '<path d="M' + (x(i) + 2) + " " + y(0) + "V" + (y(r[3]) + 4) + "q0 -4 4 -4H" + (x(i) + bw - 6) + "q4 0 4 4V" + y(0) + 'Z" fill="var(--s-req)"/>';
+      if (W >= 420 || i % 2 === 0) s += '<text x="' + (x(i) + bw / 2) + '" y="' + (H - 10) + '" text-anchor="middle">' + r[2] + "h</text>";
+    });
+    const step = (k) => data.map((r, i) => (i ? "H" : "M" + x(i) + " " + y(r[k]) + "H") + (x(i) + bw) + (i < data.length - 1 ? "V" + y(data[i + 1][k]) : "")).join("");
+    s += '<path d="' + step(4) + '" fill="none" stroke="var(--s-act)" stroke-width="2.5" stroke-dasharray="6 4"/>';
+    s += '<path d="' + step(5) + '" fill="none" stroke="var(--s-prop)" stroke-width="2.5"/>';
+    if (W >= 520) {
+      const last = data[data.length - 1];
+      let ya = y(last[4]), yp = y(last[5]);
+      if (Math.abs(ya - yp) < 16) { if (ya <= yp) { ya -= 8; yp += 8; } else { ya += 8; yp -= 8; } }
+      s += '<text x="' + (m.l + iw + 8) + '" y="' + (ya + 4) + '" style="fill:var(--ink)">Actual</text>';
+      s += '<text x="' + (m.l + iw + 8) + '" y="' + (yp + 4) + '" style="fill:var(--ink)">Propuesta</text>';
+    }
+    data.forEach((r, i) => { s += '<rect data-i="' + i + '" x="' + x(i) + '" y="' + m.t + '" width="' + bw + '" height="' + ih + '" fill="transparent"/>'; });
+    box.querySelector("svg")?.remove();
+    box.insertAdjacentHTML("afterbegin", s + "</svg>");
+    box.querySelectorAll("rect[data-i]").forEach((el) => {
+      const show = () => {
+        const r = data[+el.dataset.i], ga = r[4] - r[3], gp = r[5] - r[3];
+        const fmt = (g) => (g === 0 ? "cuadra" : g < 0 ? "faltan " + -g : "sobran " + g);
+        tip.innerHTML = "<b>" + r[2] + ":00 – " + (r[2] + 1) + ":00</b> · " + n0.format(r[6]) + " tickets<br>Requerido " + r[3] + "<br>Actual " + r[4] + " (" + fmt(ga) + ")<br>Propuesta " + r[5] + " (" + fmt(gp) + ")";
+        tip.style.left = Math.min(W - 90, Math.max(90, x(+el.dataset.i) + bw / 2)) + "px";
+        tip.style.top = y(Math.max(r[3], r[4], r[5])) + "px";
+        tip.style.opacity = 1;
+      };
+      el.addEventListener("pointerenter", show);
+      el.addEventListener("pointerdown", show);
+      el.addEventListener("pointerleave", () => (tip.style.opacity = 0));
+    });
+    const fa = data.reduce((a, r) => a + Math.max(0, r[3] - r[4]), 0), fp = data.reduce((a, r) => a + Math.max(0, r[3] - r[5]), 0);
+    $("f-sum").textContent = "Este día faltan " + fa + " horas-persona con la plantilla actual y " + fp + " con la propuesta.";
+  }
+
+  // ---------- mapa de calor ----------
+  let modo = 4;
+  function heat() {
+    const t = fT.value, rs = rows(t);
+    let s = '<div class="hd" role="columnheader"></div>' + C.horas.map((h) => '<div class="hd" role="columnheader">' + h + "</div>").join("");
+    C.dias.forEach((dn, di) => {
+      s += '<div class="hd" role="rowheader" style="text-align:left">' + dn + "</div>";
+      C.horas.forEach((h) => {
+        const r = rs.find((q) => q[1] === di && q[2] === h);
+        const g = r[modo] - r[3], k = Math.max(-3, Math.min(3, g));
+        const strong = Math.abs(k) >= 2;
+        s += '<div role="cell" title="' + dn + " " + h + ":00 · " + (g === 0 ? "cuadra" : g < 0 ? "faltan " + -g : "sobran " + g) + '" style="background:var(--g' + k + ");color:var(" + (strong ? "--on-gs" : "--on-g") + ')">' + (g > 0 ? "+" + g : g) + "</div>";
+      });
+    });
+    $("heat").innerHTML = s;
+  }
+  $("m-a").addEventListener("click", () => { modo = 4; $("m-a").setAttribute("aria-pressed", "true"); $("m-p").setAttribute("aria-pressed", "false"); heat(); });
+  $("m-p").addEventListener("click", () => { modo = 5; $("m-p").setAttribute("aria-pressed", "true"); $("m-a").setAttribute("aria-pressed", "false"); heat(); });
+
+  // ---------- KPIs de la tienda y tabla ----------
+  function store() {
+    const r = C.resumen.find((q) => q.tienda === fT.value);
+    const li = (a, b) => '<p style="margin:0 0 10px"><span class="note">' + a + "</span><br><b style=\"font-size:20px\">" + b + "</b></p>";
+    $("store-kpis").innerHTML =
+      li("Cobertura", nf.format(r.cobertura_actual) + " % → " + nf.format(r.cobertura_prop) + " %") +
+      li("Horas que faltan / sobran por semana", r.faltantes_actual + " / " + r.sobrantes_actual + " → " + r.faltantes_prop + " / " + r.sobrantes_prop) +
+      li("Venta por hora-hombre", "S/ " + n0.format(r.venta_hh_actual) + " → S/ " + n0.format(r.venta_hh_prop)) +
+      li("Solicitud de part-time (4 h)", r.parttime_turnos + " turnos en la semana (≈ " + r.parttime_personas + " personas)");
+  }
+  const th = ["Tienda", "Cobertura actual", "Cobertura propuesta", "Faltan (h)", "Sobran (h)", "Horas actual → prop.", "Part-time (turnos)"];
+  let tb = "<thead><tr>" + th.map((h) => '<th scope="col">' + h + "</th>").join("") + "</tr></thead><tbody>";
+  C.resumen.forEach((r) => {
+    tb += "<tr><td>" + r.nombre + " · " + r.ciudad + "</td><td>" + nf.format(r.cobertura_actual) + " %</td><td>" + nf.format(r.cobertura_prop) + " %</td><td>" + r.faltantes_actual + " → " + r.faltantes_prop + "</td><td>" + r.sobrantes_actual + " → " + r.sobrantes_prop + "</td><td>" + n0.format(r.horas_actual) + " → " + n0.format(r.horas_prop) + "</td><td>" + r.parttime_turnos + "</td></tr>";
+  });
+  tb += '<tr class="tot"><td>Total cadena</td><td>' + nf.format(G.cobertura_actual) + " %</td><td>" + nf.format(G.cobertura_prop) + " %</td><td>" + G.faltantes_actual + " → " + G.faltantes_prop + "</td><td>" + G.sobrantes_actual + " → " + G.sobrantes_prop + "</td><td>" + n0.format(G.horas_actual) + " → " + n0.format(G.horas_prop) + "</td><td>" + G.parttime + "</td></tr></tbody>";
+  $("res").innerHTML = tb;
+
+  const all = () => { draw(); heat(); store(); };
+  fT.addEventListener("change", all);
+  fD.addEventListener("change", draw);
+  new ResizeObserver(draw).observe(box);
+  all();
+}
+</script>
+</body>
+</html>
